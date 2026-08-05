@@ -1,12 +1,20 @@
-import express, {Express,Request,Response} from 'express';
-import userRouter from './routes/user.routes';
+import express, { Express, Request, Response } from "express";
+import userRouter from "./user/user.routes"
+import { db } from "./config/connerctionDB";
+
 const app: Express = express();
+
 app.use(express.json());
-app.use(express.urlencoded({extended: true}));
+app.use(express.urlencoded({ extended: true }));
+
 app.use("/api/users", userRouter);
-app.get("/", (req:Request, res : Response)=>{
+
+app.get("/", (req: Request, res: Response) => {
     res.send("Hola mundo");
 });
-app.listen(3000, ()=> {
-    console.log("Server is running on port 3000");
-})
+
+db.then(() => {
+    app.listen(3000, () => {
+        console.log("Server is running on port 3000");
+    });
+});
